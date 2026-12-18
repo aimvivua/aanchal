@@ -248,6 +248,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:none}
 .cb span{font-size:46px}
 
 /* toast */
+.hdbtns{display:flex;gap:8px;align-items:center}
+.lockbtn{border:0;background:rgb(255 255 255/.7);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
+.lockscr .onbhero h1{font-size:26px}
+.shake{animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#4a2531;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -273,5 +278,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:none}
 <script src="app1.js"></script>
 <script src="app2.js"></script>
 <script src="app3.js"></script>
+<script src="lock.js"></script>
 </body>
 </html>

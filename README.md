@@ -14,6 +14,7 @@ Aanchal is a free helper for working mothers of children aged 1 to 5. It keeps t
 - **Health:** IAP-ACVIP 2023 or government UIP vaccine schedule with reminders you can add to your phone calendar, a medicine log that warns before a repeat dose, a sick-day helper (go now / see a doctor today / care at home), temperature log, growth record and a printable health summary.
 - **Grow:** milestones by age with "talk to your doctor" signs, 40 play cards, a weekly Indian meal plan (veg, egg, non-veg, Jain) with a grocery list, choking safety, sleep tracking, behaviour help for tantrums, biting, bedtime fights and more, screen time, and short guides.
 - **Me:** a weekly check-in, five-minute resets, little moments, a shared family to-do list, a "who did what" view, your rights at work, ready messages for HR and your manager, and childcare checklists.
+- **Password lock:** turn it on under Me → Settings. Aanchal then asks for your password every time it opens, and everything saved on the phone is encrypted with it (AES-256). It locks again after you leave the app for the time you choose, and the 🔒 button locks it straight away. Calling 112 or 108 works from the lock screen without the password. A forgotten password cannot be recovered, so keep it somewhere safe.
 - **SOS button:** call 112 or 108, first-aid steps for choking, CPR, burns, poisoning and falls, and your child's medical card to share.
 
 ## Built on
@@ -38,7 +39,7 @@ It works offline once it has opened.
 
 ## Your data
 
-Everything stays on your phone. Nothing is sent to any server. Update and invite links travel only through the chats you send them in. Use **Me → Settings → Download backup** to keep a copy.
+Everything stays on your phone. Nothing is sent to any server. With the password lock on, the saved data is encrypted. Update and invite links travel only through the chats you send them in. Use **Me → Settings → Download backup** to keep a copy.
 
 ## Important
 

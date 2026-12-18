@@ -161,9 +161,12 @@ const ls = {
   set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ toast("Storage full"); return false; } },
   del(k){ try { localStorage.removeItem(k); } catch(e){} }
 };
+const EKEY = "aanchal-lock";
+const LOCK = { key:null, salt:null };
 let S = ls.get(KEY);
 const UI = { tab:"today", sub:{health:"vax", grow:"ms", me:"home"}, day:null, energy:2, playSkip:0 };
-function save(){ ls.set(KEY, S); }
+if (ls.get(EKEY)) { S = null; UI.locked = true; }
+function save(){ if (LOCK.key) encSave(); else ls.set(KEY, S); }
 
 /* ---------- helpers ---------- */
 const $ = (s, r=document) => r.querySelector(s);
@@ -284,7 +287,7 @@ function headerHTML(){
       <div><h1 class="brand">${t("app")}</h1>
       ${k ? `<button class="kidpill" data-act="${kids ? "switchKid" : "go"}" data-tab="me" data-sub="kids">${k.sex === "girl" ? "👧" : k.sex === "boy" ? "👦" : "🧒"} ${esc(k.name)} · ${ageText(k.dob)}${kids ? " ▾" : ""}</button>` : ""}
       </div></div>
-    <button class="sos" data-act="sos" aria-label="${t("emerg_title")}">${t("sos")}</button>
+    <div class="hdbtns">${LOCK.key ? `<button class="lockbtn" data-act="lockNowBtn" aria-label="Lock">🔒</button>` : ""}<button class="sos" data-act="sos" aria-label="${t("emerg_title")}">${t("sos")}</button></div>
   </div>`;
 }
 const LOGO = `<svg viewBox="0 0 64 64" width="40" height="40"><circle cx="32" cy="32" r="31" fill="#fde3ea"/><path d="M14 52c2-14 9-22 18-22s16 8 18 22" fill="#e46a8a"/><circle cx="30" cy="20" r="9" fill="#e46a8a"/><path d="M22 44c4-6 10-8 16-6 4 1.5 6 4 6 7-6 3-15 3-22-1z" fill="#ffd9c7"/><circle cx="40" cy="36" r="5.5" fill="#ffd9c7"/><path d="M36 33.5c2-2 6-2 8 0" stroke="#8a5a44" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`;

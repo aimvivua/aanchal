@@ -63,7 +63,8 @@ function settingsHTML(){
     <label>${t("your_name")}<input id="st_name" value="${esc(S.mom.name||"")}"></label>
     <label>${t("your_phone")}<input id="st_ph" type="tel" value="${esc(S.mom.ph||"")}"></label>
     <button class="btn" data-act="saveSettings">${t("save")}</button></section>
-  <section class="card"><h2>💾 ${t("backup")}</h2><div class="row"><button class="btn ghost" data-act="export">⬇️ ${t("export")}</button>
+  ${lockSettingsHTML()}
+  <section class="card"><h2>💾 ${t("backup")}</h2>${LOCK.key ? `<p class="small mut">${lt("backup_plain")}</p>` : ""}<div class="row"><button class="btn ghost" data-act="export">⬇️ ${t("export")}</button>
     <label class="btn ghost">⬆️ ${t("importf")}<input type="file" id="imp_file" accept=".json,application/json" hidden></label></div>
     <button class="btn danger wide" data-act="resetAll">${t("reset_all")}</button></section>
   <section class="card soft"><h2>🌸 ${t("about")}</h2><p>${t("privacy")}</p><p class="small">${t("disclaimer")}</p>
@@ -235,7 +236,7 @@ function caregiverHTML(){
   const os = openSleep();
   return `<div class="care">
     <header class="carehd"><div><p class="small">${t("care_hello")}, ${esc(me.name)} 🙏</p><h1>${esc(k.name)} · ${ageText(k.dob)}</h1></div>
-      <button class="sos" data-act="sos">${t("sos")}</button></header>
+      <div class="hdbtns">${LOCK.key ? `<button class="lockbtn" data-act="lockNowBtn" aria-label="Lock">🔒</button>` : ""}<button class="sos" data-act="sos">${t("sos")}</button></div></header>
     ${k.instr.length || k.allergy ? `<section class="card banner soft"><h2>📋 ${t("care_instr")}</h2><ul class="plain big">${k.allergy ? `<li>⚠️ ${t("allergy")}: ${esc(k.allergy)}</li>` : ""}${k.instr.map(i => `<li>• ${esc(i.text)}</li>`).join("")}</ul></section>` : ""}
     ${os ? `<button class="alert sleep big" data-act="wake">😴 ${t("sleeping_since")} ${hm(os.ts)} · ${t("woke_up")}</button>` : ""}
     <div class="carebtns">${["food","sleep","potty","med","mood","note"].map(x => `<button class="cb q-${x}" data-act="log" data-k="${x}"><span>${KIND_ICON[x]}</span>${t(x)}</button>`).join("")}</div>
@@ -251,6 +252,7 @@ function applyTheme(){ document.documentElement.dataset.theme = S ? S.theme : "a
 function render(){
   applyTheme();
   const app = $("#app");
+  if (UI.locked) { app.innerHTML = lockHTML(); setTimeout(() => { const p = $("#lk_pw"); if (p) p.focus(); }, 50); return; }
   if (UI.join) { app.innerHTML = joinHTML(UI.join); return; }
   if (!S) { app.innerHTML = onboardHTML(); return; }
   if (UI.pendingImp) { const n = importData(UI.pendingImp); UI.pendingImp = null; if (n) toast(n+" "+t("imported")); }
@@ -389,7 +391,7 @@ const A = {
   saveSettings(){ S.mom.name = $("#st_name").value.trim(); S.mom.ph = $("#st_ph").value.trim();
     const mom = S.members.find(m => m.role === "mother"); if (mom && S.mom.name) mom.name = S.mom.name; save(); toast(t("saved")); render(); },
   export(){ download("aanchal-backup-"+todayISO()+".json", JSON.stringify(S), "application/json"); },
-  resetAll(){ if (!confirm(t("reset_q"))) return; ls.del(KEY); S = null; render(); }
+  resetAll(){ if (!confirm(t("reset_q"))) return; ls.del(KEY); ls.del(EKEY); LOCK.key = null; S = null; render(); }
 };
 function done(){ closeSheet(); rerender(true); }
 
@@ -410,9 +412,8 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeSheet
 $("#sheet").addEventListener("click", ev => { if (ev.target.id === "sheet") closeSheet(); });
 window.addEventListener("hashchange", () => { if (handleHash()) render(); });
 
-/* ---------- start ---------- */
-handleHash();
-render();
+/* ---------- start (after every script, including lock.js, has loaded) ---------- */
+document.addEventListener("DOMContentLoaded", () => { handleHash(); render(); });
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 // refresh Today when the part of day changes
 setInterval(() => { if (S && !S.care.on && UI.tab === "today" && !$("#sheet").classList.contains("on")) rerender(true); }, 5*60*1000);
