@@ -68,7 +68,7 @@ function settingsHTML(){
     <label class="btn ghost">⬆️ ${t("importf")}<input type="file" id="imp_file" accept=".json,application/json" hidden></label></div>
     <button class="btn danger wide" data-act="resetAll">${t("reset_all")}</button></section>
   <section class="card soft"><h2>🌸 ${t("about")}</h2><p>${t("privacy")}</p><p class="small">${t("disclaimer")}</p>
-    <p class="small">IAP-ACVIP 2023 · UIP · AASM 2016 · IAP Screen Time 2021 · WHO 2019 · ICMR-NIN 2024 · CDC milestones 2022 · Harvard Center on the Developing Child</p>
+    <p class="small">WHO Child Growth Standards 2006 · ICMR-NIN RDA 2020 · WHO diarrhoea & zinc · CDC milk storage · IAP-ACVIP 2023 · UIP · AASM 2016 · IAP Screen Time 2021 · WHO 2019 · ICMR-NIN 2024 · CDC milestones 2022 · Harvard Center on the Developing Child</p>
     <p class="credit">${t("credit")}</p></section>`;
 }
 function meHTML(){
@@ -254,6 +254,7 @@ function render(){
   const app = $("#app");
   if (UI.locked) { app.innerHTML = lockHTML(); setTimeout(() => { const p = $("#lk_pw"); if (p) p.focus(); }, 50); return; }
   if (UI.join) { app.innerHTML = joinHTML(UI.join); return; }
+  if (UI.game && S) { app.innerHTML = gameScreenHTML(); return; }
   if (!S) { app.innerHTML = onboardHTML(); return; }
   if (UI.pendingImp) { const n = importData(UI.pendingImp); UI.pendingImp = null; if (n) toast(n+" "+t("imported")); }
   if (S.care.on) { app.innerHTML = caregiverHTML(); return; }

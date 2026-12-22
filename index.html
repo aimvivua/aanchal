@@ -247,6 +247,45 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:none}
 .cb{padding:22px 6px;font-size:20px;border-radius:24px}
 .cb span{font-size:46px}
 
+
+/* growth, nutrition, stages, medicines */
+.tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;line-height:1.5}
+.tag.ok{background:var(--sage);color:var(--sage-d)}.tag.amber{background:var(--amber-s);color:var(--amber)}.tag.red{background:var(--red-s);color:var(--red)}
+.chart.who{margin-top:4px}.legend{margin:0}
+.nrow{display:grid;grid-template-columns:86px 1fr auto;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.nrow b{font-size:14px;white-space:nowrap}
+.sbar i.mid{background:#f2b45a}.sbar i.good{background:var(--sage-d)}
+.crow{display:grid;grid-template-columns:1fr 80px 18px 36px;gap:6px;align-items:center;margin:6px 0}
+.crow input{min-height:42px;padding:6px 8px}.crow select{min-height:42px;padding:6px 8px}
+select.sm{min-height:38px;padding:4px 8px;width:auto;flex:1}
+.meal small{display:block;color:var(--mut);font-size:11px;margin-top:1px}
+.stage summary{font-size:18px}.stage .lead{font-weight:600;color:var(--rose-d)}
+.srow{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line)}
+.srow span{font-size:22px}.srow p{margin:0}
+.dose{background:var(--sky);border-radius:16px;padding:12px;margin-top:10px}
+.tile.locked{opacity:.5}.tile small{font-size:12px}
+/* games */
+.gscreen{position:fixed;inset:0;background:linear-gradient(160deg,#fff3cf,#fde3ea);display:flex;flex-direction:column;z-index:30;padding-top:env(safe-area-inset-top)}
+:root[data-theme=dark] .gscreen{background:linear-gradient(160deg,#3a3220,#43252f)}
+.ghd{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:700;font-size:18px;gap:8px}
+.gbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 16px;gap:14px;overflow:auto}
+.gsay{font-size:26px;font-weight:800;text-align:center;margin:0}
+.gspk{border:0;background:rgb(255 255 255/.7);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;vertical-align:middle}
+.gopts{display:grid;gap:14px;width:100%;max-width:520px;grid-template-columns:1fr 1fr}
+.gopts.n3{grid-template-columns:1fr 1fr 1fr}.gopts.n6{grid-template-columns:1fr 1fr 1fr}
+.gopt{border:0;background:var(--card);border-radius:24px;min-height:120px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow);padding:10px;transition:transform .15s}
+.gopt:active{transform:scale(.94)}.gopt.right{outline:5px solid var(--sage-d)}.gopt.wrong{animation:shake .35s}
+.ge{font-size:64px;line-height:1}.gcol{width:80px;height:80px;border-radius:50%;display:block;border:3px solid rgb(0 0 0/.1)}
+.gshape{width:88px;height:88px;display:block}.gnum{font-size:56px;font-weight:800}.gletter{font-size:64px;font-weight:800;color:var(--rose-d)}
+.gcount{font-size:46px;text-align:center;max-width:340px;line-height:1.3;word-break:break-all}
+.gseq{font-size:44px;text-align:center}.gdots{font-size:30px;max-width:130px;text-align:center;word-break:break-all;line-height:1.2}
+.gmem{display:grid;gap:10px;width:100%;max-width:440px}
+.gcard{aspect-ratio:1;border:0;border-radius:18px;font-size:44px;background:var(--rose);cursor:pointer;box-shadow:var(--shadow)}
+.gcard.open{background:var(--card)}.gcard.done{background:var(--sage);opacity:.75}
+.gfb{min-height:64px;text-align:center;font-size:26px;font-weight:800;padding:8px}
+.gyes{color:var(--sage-d)}.gno{color:var(--amber)}
+.gdone{margin:auto;text-align:center;padding:24px}.gbig{font-size:96px}
+
 /* toast */
 .hdbtns{display:flex;gap:8px;align-items:center}
 .lockbtn{border:0;background:rgb(255 255 255/.7);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
@@ -277,7 +316,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:none}
 <script src="data4.js"></script>
 <script src="app1.js"></script>
 <script src="app2.js"></script>
+<script src="data5.js"></script>
+<script src="who.js"></script>
 <script src="app3.js"></script>
+<script src="app4.js"></script>
+<script src="games.js"></script>
 <script src="lock.js"></script>
 </body>
 </html>

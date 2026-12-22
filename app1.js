@@ -164,7 +164,7 @@ const ls = {
 const EKEY = "aanchal-lock";
 const LOCK = { key:null, salt:null };
 let S = ls.get(KEY);
-const UI = { tab:"today", sub:{health:"vax", grow:"ms", me:"home"}, day:null, energy:2, playSkip:0 };
+const UI = { tab:"today", sub:{health:"vax", grow:"ages", me:"home"}, day:null, energy:2, playSkip:0 };
 if (ls.get(EKEY)) { S = null; UI.locked = true; }
 function save(){ if (LOCK.key) encSave(); else ls.set(KEY, S); }
 

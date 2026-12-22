@@ -154,8 +154,8 @@ function summaryHTML(){
 
 function healthHTML(){
   const sub = UI.sub.health;
-  const nav = subnav("health", [["vax","💉 "+t("vaccines")],["meds","💊 "+t("medicines")],["sick","🤒 "+t("sickday")],["growth","📏 "+t("growth")],["sum","📄 "+t("summary")]]);
-  const body = sub === "meds" ? medsHTML() : sub === "sick" ? sickHTML() : sub === "growth" ? growthHTML() : sub === "sum" ? summaryHTML() : vaxHTML();
+  const nav = subnav("health", [["vax","💉 "+t("vaccines")],["growth","📏 "+t("growth")],["meds","💊 "+t("medicines")],["medguide","🧮 "+H("Medicine guide","दवा गाइड")],["sick","🤒 "+t("sickday")],["sum","📄 "+t("summary")]]);
+  const body = sub === "meds" ? medsHTML() : sub === "medguide" ? medGuideHTML() : sub === "sick" ? sickHTML() : sub === "growth" ? growthHTML() : sub === "sum" ? summaryHTML() : vaxHTML();
   return nav + body + `<p class="disc">${t("disclaimer")}</p>`;
 }
 
@@ -165,10 +165,10 @@ function msHTML(){
   const groups = MILESTONES;
   let idx = groups.findIndex(gr => gr.m > m); // next group
   if (idx === -1) idx = groups.length;
-  const cur = groups[Math.max(0, idx-1)], nxt = groups[idx];
+  const cur = idx > 0 ? groups[idx-1] : null, nxt = groups[idx];
   const box = (gr, title) => !gr ? "" : `<section class="card"><div class="ch"><h2>${title}</h2><span class="pill">${gr.m < 24 ? gr.m+" "+t("mo") : (gr.m/12)+" "+t("yrs")}</span></div>
     <ul class="ticks">${gr.items.map((it,i) => { const key = gr.m+"_"+i; return `<li><label class="${k.ms[key]?"done":""}"><input type="checkbox" data-act="ms" data-k="${key}" ${k.ms[key]?"checked":""}> ${L(it)}</label></li>`; }).join("")}</ul></section>`;
-  const flags = REDFLAGS.filter(f => f.m <= Math.max(m, 12));
+  const flags = REDFLAGS.filter(f => f.m <= m + 3);
   const autism = m >= 16 && m <= 31;
   return `<p class="small mut pad">${t("ms_note")}</p>
     ${autism ? `<div class="alert amber static">🧩 ${t("autism_due")}</div>` : ""}
@@ -202,10 +202,10 @@ function foodHTML(){
   if (!S.meal || S.meal.week !== mondayOf(todayISO())) makePlan();
   const dn = lang() === "hi" ? ["सोम","मंगल","बुध","गुरु","शुक्र","शनि","रवि"] : ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
   const todayIdx = (new Date().getDay() + 6) % 7;
-  const cell = (d, slot) => { const m = mealById(S.meal.days[d][slot]); return m ? `<button class="meal" data-act="swapMeal" data-d="${d}" data-s="${slot}">${esc(L(m.n))}${m.f ? " <span title='"+t("iron")+"'>🩸</span>" : ""}</button>` : ""; };
+  const cell = (d, slot) => { const m = mealById(S.meal.days[d][slot]); if (!m) return ""; const v = nutOf(RECIPE[m.id]); return `<button class="meal" data-act="swapMeal" data-d="${d}" data-s="${slot}">${esc(L(m.n))}${m.f ? " <span title='"+t("iron")+"'>🩸</span>" : ""}<small>${Math.round(v[0])} kcal · ${v[1].toFixed(1)} g P</small></button>`; };
   const ings = new Set(); S.meal.days.forEach(d => ["b","l","k","d"].forEach(s => { const m = mealById(d[s]); if (m) m.i.forEach(x => ings.add(x)); }));
   const tiffin = MEALS.filter(m => m.t && m.d.includes(S.diet || "v"));
-  return `<section class="card">
+  return `${ageMonths(kid().dob) < 12 ? `<section class="card soft"><p>${H("This plan is for ages 1 and up. For 6 to 12 months, see Ages & stages: starting solids.","ये योजना 1 साल और ऊपर के लिए है। 6 से 12 महीने के लिए उम्र के पड़ाव में ठोस खाना शुरू करना देखें।")}</p></section>` : ""}<section class="card">
     <div class="ch"><h2>🍲 ${t("week_plan")}</h2><button class="btn sm ghost" data-act="newPlan">🔀 ${t("new_plan")}</button></div>
     <div class="chips sm">${["v","e","n","j"].map((d,i) => `<button class="chip ${S.diet===d?"on":""}" data-act="diet" data-v="${d}">${t(["veg","egg","nonveg","jain"][i])}</button>`).join("")}</div>
     <p class="small mut">🩸 = ${t("iron")} · ${t("swap")}: tap a dish</p>
@@ -288,7 +288,7 @@ function checklistBox(key){
 
 function growHTML(){
   const sub = UI.sub.grow;
-  const nav = subnav("grow", [["ms","🌱 "+t("milestones")],["play","🧸 "+t("play")],["food","🍲 "+t("foodtab")],["sleep","😴 "+t("sleeptab")],["behave","🌪️ "+t("behaviour")],["screen","📺 "+t("screens")],["guides","📚 "+t("guides")]]);
-  const body = {ms:msHTML, play:playHTML, food:foodHTML, sleep:sleepHTML, behave:behaveHTML, screen:screenHTML, guides:guidesHTML}[sub] || msHTML;
+  const nav = subnav("grow", [["ages","🧭 "+H("Ages & stages","उम्र के पड़ाव")],["ms","🌱 "+t("milestones")],["play","🧸 "+t("play")],["games","🎮 "+H("Games","खेल")],["food","🍲 "+t("foodtab")],["nutri","📊 "+H("Nutrition","पोषण")],["sleep","😴 "+t("sleeptab")],["behave","🌪️ "+t("behaviour")],["screen","📺 "+t("screens")],["guides","📚 "+t("guides")]]);
+  const body = {ages:agesHTML, ms:msHTML, play:playHTML, games:gamesHTML, food:foodHTML, nutri:nutriHTML, sleep:sleepHTML, behave:behaveHTML, screen:screenHTML, guides:guidesHTML}[sub] || msHTML;
   return nav + body();
 }

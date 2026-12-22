@@ -14,6 +14,12 @@ Aanchal is a free helper for working mothers of children aged 1 to 5. It keeps t
 - **Health:** IAP-ACVIP 2023 or government UIP vaccine schedule with reminders you can add to your phone calendar, a medicine log that warns before a repeat dose, a sick-day helper (go now / see a doctor today / care at home), temperature log, growth record and a printable health summary.
 - **Grow:** milestones by age with "talk to your doctor" signs, 40 play cards, a weekly Indian meal plan (veg, egg, non-veg, Jain) with a grocery list, choking safety, sleep tracking, behaviour help for tantrums, biting, bedtime fights and more, screen time, and short guides.
 - **Me:** a weekly check-in, five-minute resets, little moments, a shared family to-do list, a "who did what" view, your rights at work, ready messages for HR and your manager, and childcare checklists.
+- **Growth on WHO standards:** weight-for-age, height-for-age, weight-for-height, BMI and head size as z-scores and percentiles, with charts showing the −3 to +3 SD lines. Under 5 years, IAP and the Government of India use the WHO Child Growth Standards (2006).
+- **Nutrition calculator:** energy, protein, fat, carbs, fibre, calcium, iron, zinc, vitamin A and C for every dish and for the day, against ICMR-NIN 2020 needs. Build your own meal from ingredients. New-foods tracker for babies starting solids.
+- **Medicine guide:** paracetamol, ibuprofen, ORS, zinc, deworming and more, with a weight-based reference dose check that only works after confirming the doctor has advised the medicine. It warns before a dose is repeated too soon or too often in 24 hours.
+- **Ages & stages, birth to 5:** what to expect, food, sleep, play, safety and when to see a doctor, plus common situations like teething, colic, loose motions, starting solids and breastfeeding after returning to work.
+- **Learning games (2 to 5 years):** nine games for words, colours, shapes, counting, memory, letters (English and Hindi), patterns and thinking. Each adapts its level to the child, sessions are time-limited and counted as screen time.
+- **Baby mode (under 1 year):** feed and pumped-milk logging, baby milestones and baby play ideas.
 - **Password lock:** turn it on under Me → Settings. Aanchal then asks for your password every time it opens, and everything saved on the phone is encrypted with it (AES-256). It locks again after you leave the app for the time you choose, and the 🔒 button locks it straight away. Calling 112 or 108 works from the lock screen without the password. A forgotten password cannot be recovered, so keep it somewhere safe.
 - **SOS button:** call 112 or 108, first-aid steps for choking, CPR, burns, poisoning and falls, and your child's medical card to share.
 
@@ -26,8 +32,11 @@ Aanchal is a free helper for working mothers of children aged 1 to 5. It keeps t
 - CDC "Learn the Signs. Act Early." milestones (2022) and IAP advice on autism screening
 - WHO guidelines on parenting interventions (2022) and Harvard Center on the Developing Child (serve and return)
 - WHO IMCI danger signs for the sick-day helper
+- WHO Child Growth Standards 2006 (tables via the open pygrowup package, UNICEF, BSD licence)
+- ICMR-NIN Recommended Dietary Allowances 2020
+- WHO guidance on ORS and zinc for diarrhoea; CDC breast milk storage guidelines
 
-Clinical content should be reviewed by a paediatrician before wide release, especially the vaccine tables and sick-day rules.
+Clinical content should be reviewed by a paediatrician before wide release, especially the vaccine tables, sick-day rules and medicine reference doses. Nutrient values are estimates.
 
 ## Install
 
